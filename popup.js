@@ -3,6 +3,8 @@ const TRACKING = /^(utm_.+|fbclid|gclid|yclid|_openstat)$/i;
 
 function transform(text) {
   return text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean).map((line) => {
+    // 1.0.1: у ссылки, вставленной из текста, убираем точку или запятую в конце
+    line = line.replace(/[.,;]+$/, "");
     try {
       const url = new URL(line);
       if (!/^https?:$/.test(url.protocol)) return line;
